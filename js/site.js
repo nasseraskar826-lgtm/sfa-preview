@@ -145,3 +145,6 @@ if (SFA.review) {
   f.onclick = async e => { if (e.target.closest('[data-close]')) dlg.close(); if (e.target.id === 'fbcopy') { try { await navigator.clipboard.writeText(text()); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Copy is blocked here, use WhatsApp'; } setTimeout(() => { e.target.textContent = 'Copy my notes'; }, 2200); } };
   dlg.onclick = e => { if (e.target === dlg) dlg.close(); }; $('#fbopen').hidden = false; $('#fbopen').onclick = () => dlg.showModal();
 } else { $('#draft').remove(); $('#fbopen').remove(); $('#fb').remove(); }
+
+// once the first screen is ready, fetch the photos below it, so a slow phone never scrolls into an empty box
+addEventListener('load', () => $$('img[loading=lazy]').forEach(i => { i.loading = 'eager'; }));
